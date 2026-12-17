@@ -11,6 +11,8 @@ Room only: do not drink or apply to skin; never leave unattended; ventilate if s
 
 
 def main():
+    # Gate: /output/entry.txt must be 1-800 characters of UTF-8 text.
+    assert 1 <= len(ENTRY) <= 800, len(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
